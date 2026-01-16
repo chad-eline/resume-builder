@@ -1,0 +1,86 @@
+# Resume Generator - Default Template Configuration
+# Customize fonts, colors, margins, and spacing for generated Word documents
+
+document:
+  # Page margins in inches
+  margins:
+    top: 0.4
+    bottom: 0.4
+    left: 0.7
+    right: 0.7
+
+fonts:
+  # Name header at top of resume
+  name:
+    name: "Calibri"
+    size: 18
+    bold: true
+    color: "000000"  # Black (hex RGB)
+  
+  # Contact information line
+  contact:
+    name: "Calibri"
+    size: 10
+    bold: false
+    color: "000000"
+  
+  # Section headers (## in markdown)
+  section_header:
+    name: "Calibri"
+    size: 11
+    bold: true
+    color: "000000"
+  
+  # Job title headers (### or **Title** — Company format)
+  job_header:
+    name: "Calibri"
+    size: 10.5
+    bold: true
+    color: "000000"
+  
+  # Regular body text and bullet points
+  body:
+    name: "Calibri"
+    size: 10.5
+    bold: false
+    color: "000000"
+
+spacing:
+  # Space after name (in points)
+  after_name: 0
+  
+  # Space after contact line (in points)
+  after_contact: 8
+  
+  # Space before section headers (in points)
+  before_section: 10
+  
+  # Space after section headers (in points)
+  after_section: 4
+  
+  # Space after job headers (in points)
+  after_job_header: 3
+  
+  # Space after bullet points (in points)
+  after_bullet: 2
+  
+  # Line spacing multiplier (1.0 = single space)
+  line_spacing: 1.0
+
+# Horizontal line settings
+horizontal_line:
+  enabled: true
+  color: "000000"
+  width: 0.75  # in points
+
+# Link styling
+links:
+  color: "0563C1"  # Standard hyperlink blue
+  underline: true
+
+# Job header format: "pipes" = Title | Company | Location | Dates
+#                    "dash"  = Title — Company, Location (Dates)
+job_header_format: "pipes"
+
+# Separator color for pipe-style job headers (gray)
+separator_color: "646464"

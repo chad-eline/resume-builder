@@ -1,69 +1,25 @@
 [project]
-name = "python-template"
+name = "resume-generator"
 version = "1.0.0"
-description = "This is a Python project template."
-readme = "readme.md"
+description = "Generate ATS-compliant Word resumes from Markdown files"
+readme = "README.md"
 requires-python = ">=3.10"
-authors = [
-    {name = "Chad Eline"}
+dependencies = [
+    "python-docx>=1.1.0",
+    "pyyaml>=6.0",
 ]
-license = {text = "MIT"}
-keywords = ["template", "python", "project"]
-classifiers = [
-    "Development Status :: 4 - Beta",
-    "Intended Audience :: Developers",
-    "License :: OSI Approved :: MIT License",
-    "Programming Language :: Python :: 3",
-    "Programming Language :: Python :: 3.10",
-    "Programming Language :: Python :: 3.11",
-    "Programming Language :: Python :: 3.12",
-    "Typing :: Typed",
-]
-
-dependencies = []
-
-[project.scripts]
-python-template = "python_template:run"
-
-[project.urls]
-Homepage = "https://github.com/chad-eline/python-template"
-Documentation = "https://github.com/chad-eline/python-template#readme"
-Repository = "https://github.com/chad-eline/python-template.git"
-Issues = "https://github.com/chad-eline/python-template/issues"
 
 [project.optional-dependencies]
 dev = [
-    "black>=25.0",
-    "pytest>=9.0",
-    "mypy>=1.0",
-]
-docs = [
-    "mkdocs>=1.6.1",
-    "mkdocs-get-deps>=0.2.0",
-    "ghp-import>=2.1.0",
-    "markdown>=3.10",
-    "pyyaml-env-tag>=1.1",
-    "watchdog>=6.0.0",
-    "prettier>=0.0.7",
+    "pytest>=8.0",
 ]
 
-[tool.pytest.ini_options]
-pythonpath = ["src"]
-testpaths = ["tests"]
+[project.scripts]
+resume-generator = "resume_generator.cli:main"
 
 [build-system]
 requires = ["hatchling"]
 build-backend = "hatchling.build"
 
 [tool.hatch.build.targets.wheel]
-packages = ["src/python_template"]
-
-[tool.black]
-line-length = 88
-target-version = ["py310", "py311", "py312"]
-
-[tool.mypy]
-python_version = "3.10"
-warn_return_any = true
-warn_unused_configs = true
-strict = true
+packages = ["src/resume_generator"]
