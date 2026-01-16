@@ -37,11 +37,13 @@ clean:
 	rm -rf .coverage htmlcov/ .pytest_cache/
 
 ## doc-lint: Run markdownlint on all markdown files in the docs directory
+## Note: prettier and markdownlint-cli2 must be installed separately via npm
 doc-lint:
 	prettier --write "**/*.md"
 	markdownlint-cli2
 
 ## doc-lint-fix: Run markdownlint and attempt to fix any errors
+## Note: prettier and markdownlint-cli2 must be installed separately via npm
 doc-lint-fix:
 	prettier --write "**/*.md"
 	markdownlint-cli2 *.md "docs/*.md" --fix

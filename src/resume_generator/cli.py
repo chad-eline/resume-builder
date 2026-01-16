@@ -13,6 +13,41 @@ from pathlib import Path
 
 from resume_generator.parser import parse_resume
 from resume_generator.generator import generate_resume
+from docx import Document
+
+
+def estimate_page_count(docx_path: Path) -> float:
+    """
+    Estimate the number of pages in a Word document.
+    
+    This is a rough approximation based on content analysis.
+    Actual page count depends on formatting, margins, and renderer.
+    """
+    try:
+        doc = Document(docx_path)
+        
+        # Count non-empty paragraphs
+        content_paragraphs = sum(1 for p in doc.paragraphs if p.text.strip())
+        
+        # Count total characters (rough metric)
+        total_chars = sum(len(p.text) for p in doc.paragraphs)
+        
+        # Rough estimates (adjust based on typical resume formatting):
+        # - ~40-50 lines per page with typical spacing
+        # - ~80-100 chars per line
+        # - So roughly 3200-5000 chars per page
+        
+        # Use conservative estimate: 3500 chars per page
+        estimated_pages = total_chars / 3500
+        
+        # Also check paragraph count (typical resume has ~25-35 paragraphs per page)
+        paragraph_based_estimate = content_paragraphs / 30
+        
+        # Return the higher of the two estimates (more conservative warning)
+        return max(estimated_pages, paragraph_based_estimate)
+    except Exception:
+        # If we can't estimate, return 0 to avoid false warnings
+        return 0.0
 
 
 def find_resume_files(directory: Path) -> list[Path]:
@@ -49,6 +84,12 @@ def process_resume(input_path: Path, output_dir: Path, template_path: Path = Non
         result = generate_resume(resume, output_path, template_path)
         
         print(f"  ✓ Generated: {result.name}")
+        
+        # Check if resume is over one page
+        estimated_pages = estimate_page_count(result)
+        if estimated_pages > 1.0:
+            print(f"  ⚠ Warning: Resume appears to be {estimated_pages:.1f} pages long (recommended: 1 page)")
+        
         return True
         
     except Exception as e:
@@ -66,6 +107,7 @@ Examples:
   %(prog)s                          Generate all Resume*.md and CV*.md files
   %(prog)s --file Resume.md         Generate a single resume
   %(prog)s --template custom.yaml   Use a custom styling template
+  %(prog)s --input ./input          Specify input directory
   %(prog)s --output ./output        Specify output directory
         """
     )
@@ -79,36 +121,61 @@ Examples:
     parser.add_argument(
         '--template', '-t',
         type=str,
-        help='Path to custom YAML template file'
+        default='templates/default.yaml',
+        help='Path to YAML template file (default: templates/default.yaml)'
     )
     
     parser.add_argument(
         '--output', '-o',
         type=str,
-        default='docs',
-        help='Output directory for generated documents (default: docs)'
+        default=None,
+        help='Output directory for generated documents (default: same as input directory, or data/)'
     )
     
     parser.add_argument(
-        '--directory', '-d',
+        '--input', '-i',
         type=str,
         default='data',
-        help='Directory to search for resume files (default: data)'
+        help='Input directory to search for resume files (default: data)'
     )
     
     args = parser.parse_args()
     
     # Resolve paths
-    base_dir = Path(args.directory).resolve()
-    output_dir = base_dir / args.output
-    template_path = Path(args.template) if args.template else None
+    base_dir = Path(args.input).resolve()
+    
+    # Output directory logic (in priority order):
+    # 1. Use CLI argument if provided
+    # 2. Use same as input directory if processing specific file or finding files
+    # 3. Fallback to data directory
+    if args.output:
+        # CLI argument provided - use it
+        if Path(args.output).is_absolute():
+            output_dir = Path(args.output)
+        else:
+            output_dir = Path.cwd() / args.output
+    else:
+        # No CLI argument - use input directory (base_dir)
+        output_dir = base_dir
+    
+    template_path = Path(args.template)
     
     # Ensure output directory exists
     output_dir.mkdir(parents=True, exist_ok=True)
     
     # Determine which files to process
     if args.file:
-        file_path = base_dir / args.file
+        # If file path is absolute or contains directory separators, use it directly
+        # Otherwise, look for it in base_dir
+        file_path = Path(args.file)
+        if not file_path.is_absolute():
+            # Check if file exists relative to current directory first
+            if file_path.exists():
+                file_path = file_path.resolve()
+            else:
+                # Try relative to base_dir
+                file_path = base_dir / args.file
+        
         if not file_path.exists():
             print(f"Error: File not found: {file_path}", file=sys.stderr)
             sys.exit(1)

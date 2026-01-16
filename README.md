@@ -4,11 +4,11 @@ Generate ATS-compliant Word resumes from Markdown files with customizable templa
 
 ## Features
 
-- **Markdown-based**: Write resumes in simple Markdown format
-- **ATS-Compliant**: Generates clean Word documents without tables or complex formatting
-- **Customizable**: YAML-based templates for fonts, colors, margins, and spacing
-- **Batch Processing**: Generate all resumes at once or process individual files
-- **Clickable Links**: LinkedIn, GitHub, and other URLs are clickable in the output
+- **Markdown-based** - Write resumes in simple, readable format
+- **ATS-Compliant** - Clean Word documents without tables or complex formatting  
+- **Customizable** - YAML templates for fonts, colors, margins, spacing
+- **Fast** - Batch process all resumes or generate single files
+- **Clickable Links** - LinkedIn, GitHub, and other URLs work in output
 
 ## Quick Start
 
@@ -16,108 +16,109 @@ Generate ATS-compliant Word resumes from Markdown files with customizable templa
 # Install dependencies
 make install
 
+# Add your resume markdown files to data/ folder
+cp your-resume.md data/Resume.md
+
 # Generate all resumes
 make run
 
-# Generate a single resume
-make run-single FILE=Resume_Data_Science.md
+# Output appears in data/ folder by default
 ```
 
-## Markdown Format
-
-Your resume markdown files should follow this format:
+## Example Resume Format
 
 ```markdown
-**Your Name**
-email@example.com | City, State | [LinkedIn](https://linkedin.com/in/you) | [GitHub](https://github.com/you)
+**Jane Smith**
+jane@email.com | Boston, MA | [LinkedIn](https://linkedin.com/in/jane) | [GitHub](https://github.com/jane)
 
 ## Experience
 
-**Job Title** — Company Name, Location (Start Date - End Date)
-- Achievement or responsibility with **bold emphasis** where needed
-- Another bullet point describing your work
+**Senior Software Engineer** — Tech Corp, San Francisco (2020-Present)
+- Led development of **microservices** serving 10M+ users
+- Reduced deployment time by **60%** through CI/CD automation
 
 ## Education
 
-**Degree** — University Name, Location (Graduation Year)
-- Relevant coursework or honors
+**BS Computer Science** — MIT, Cambridge (2018)
+- GPA: 3.8/4.0
 
 ## Skills
 
-- Category: Skill 1, Skill 2, Skill 3
-- Another Category: More skills
-```
-
-### Format Rules
-
-1. **Line 1**: Your name in bold (`**Name**`)
-2. **Line 2**: Contact information separated by `|`, with `[Text](URL)` for links
-3. **Sections**: Use `## Section Name` for each section
-4. **Job Headers**: Use `**Title** — Company, Location (Dates)` format
-5. **Bullets**: Use `- ` for bullet points, `**text**` for bold emphasis
-
-## Customization
-
-Edit `templates/default.yaml` to customize the document appearance:
-
-```yaml
-fonts:
-  name:
-    name: "Calibri"
-    size: 18
-    bold: true
-    color: "000000"
-  
-  body:
-    name: "Calibri"
-    size: 9
-    color: "000000"
-
-document:
-  margins:
-    top: 0.4
-    bottom: 0.4
-    left: 0.5
-    right: 0.5
-```
-
-## Project Structure
-
-```
-resume-builder/
-├── src/
-│   └── resume_generator/    # Python package
-│       ├── __init__.py
-│       ├── parser.py         # Markdown parser
-│       ├── generator.py      # Word document generator
-│       └── cli.py            # Command-line interface
-├── templates/
-│   └── default.yaml          # Default styling template
-├── tests/
-│   └── test_parser.py        # Unit tests
-├── docs/                     # Generated Word documents
-├── pyproject.toml            # UV/Python project config
-├── Makefile                  # Build commands
-└── README.md                 # This file
+- Languages: Python, Go, TypeScript, SQL
+- Cloud: AWS, Docker, Kubernetes
 ```
 
 ## Commands
 
 | Command | Description |
 |---------|-------------|
-| `make install` | Install dependencies with UV |
-| `make run` | Generate all Resume*.md and CV*.md files |
-| `make run-single FILE=<file>` | Generate a single resume |
-| `make test` | Run unit tests |
-| `make clean` | Remove generated files and cache |
+| `make install` | Install dependencies |
+| `make run` | Generate all resumes from `data/` folder |
+| `make run-single FILE=path/to/resume.md` | Generate one resume |
+| `make test` | Run tests |
+| `make clean` | Remove generated files |
+
+## Project Structure
+
+```
+resume-builder/
+├── data/              # Resume markdown files (input & output by default)
+├── docs/              # Documentation (and optional output location)
+├── templates/         # YAML styling templates
+├── src/              
+│   └── resume_generator/  # Python package
+└── tests/            # Unit tests
+```
+
+## Documentation
+
+- [Usage Guide](docs/usage.md) - Detailed usage instructions and examples
+- [Format Guide](docs/format-guide.md) - Markdown format specifications
+- [Customization](docs/customization.md) - Template customization guide
+- [Project Structure](docs/structure.md) - Folder organization and architecture
+- [Testing Guide](docs/testing.md) - Development and testing
+- [Design Documentation](docs/design.md) - Architecture and implementation
 
 ## Requirements
 
 - Python 3.10+
 - [UV](https://docs.astral.sh/uv/) for dependency management
 
-## Dependencies
+## CLI Usage
 
-- `python-docx`: Word document generation
-- `pyyaml`: Template configuration parsing
-- `pytest`: Testing (dev dependency)
+```bash
+# Generate all resumes from data/ directory
+uv run python -m resume_generator.cli
+
+# Generate single resume with custom template
+uv run python -m resume_generator.cli \
+  --file data/Resume.md \
+  --template templates/modern.yaml
+
+# See all options
+uv run python -m resume_generator.cli --help
+```
+
+## Development
+
+```bash
+# Install with dev dependencies
+make install
+
+# Run tests
+make test
+
+# Format code and documentation
+make lint
+
+# Clean build artifacts
+make clean
+```
+
+## License
+
+See LICENSE file for details.
+
+## Contributing
+
+Contributions welcome! Please read the [Design Documentation](docs/design.md) first.

@@ -13,6 +13,14 @@ dependencies = [
 dev = [
     "pytest>=8.0",
 ]
+docs = [
+    "mkdocs>=1.5",
+    "mkdocs-material>=9.0",
+]
+lint = [
+    "black>=24.0",
+    "ruff>=0.1",
+]
 
 [project.scripts]
 resume-generator = "resume_generator.cli:main"

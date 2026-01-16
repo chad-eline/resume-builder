@@ -31,7 +31,7 @@
   modules.
 - Keep documentation updated when introducing or modifying features.
 - Use Markdown for all documentation files.
-- Avoid emojis in code comments and documentation.
+- Do not use emojis in code comments and documentation.
 - Include usage examples in docstrings when helpful.
 - Keep modules focused and coherent; avoid excessively long modules.
 
