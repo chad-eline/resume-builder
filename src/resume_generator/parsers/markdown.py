@@ -12,72 +12,19 @@ Expected Markdown Format:
 """
 
 import re
-from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Optional
 
-
-@dataclass
-class Link:
-    """Represents a hyperlink."""
-    text: str
-    url: str
+from ..models import (
+    TextRun, BulletPoint, JobEntry, Section, ContactInfo, Resume
+)
+from .base import BaseParser
 
 
-@dataclass
-class TextRun:
-    """A run of text with optional formatting."""
-    text: str
-    bold: bool = False
-    link: Optional[Link] = None
-
-
-@dataclass
-class BulletPoint:
-    """A bullet point with formatted text runs."""
-    runs: list[TextRun] = field(default_factory=list)
-
-
-@dataclass
-class JobEntry:
-    """A job or experience entry."""
-    title: str
-    company: str = ""
-    location: str = ""
-    dates: str = ""
-    bullets: list[BulletPoint] = field(default_factory=list)
-
-
-@dataclass
-class Section:
-    """A resume section (e.g., Experience, Education)."""
-    name: str
-    jobs: list[JobEntry] = field(default_factory=list)
-    bullets: list[BulletPoint] = field(default_factory=list)  # For sections without job headers
-
-
-@dataclass
-class ContactInfo:
-    """Parsed contact information."""
-    parts: list[TextRun] = field(default_factory=list)
-
-
-@dataclass
-class Resume:
-    """Complete parsed resume structure."""
-    name: str
-    contact: ContactInfo
-    title: str = ""  # Optional title/headline under name
-    tagline: str = ""  # Optional skills tagline
-    sections: list[Section] = field(default_factory=list)
-
-
-class MarkdownParser:
+class MarkdownParser(BaseParser):
     """Parser for resume markdown files."""
     
-    # Regex patterns
-    BOLD_PATTERN = re.compile(r'\*\*(.+?)\*\*')
-    LINK_PATTERN = re.compile(r'\[([^\]]+)\]\(([^)]+)\)')
+    # Resume-specific patterns
     JOB_HEADER_PATTERN = re.compile(r'^\*\*(.+?)\*\*\s*[—–-]\s*(.+?)(?:,\s*(.+?))?\s*\(([^)]+)\)\s*$')
     H3_JOB_PATTERN = re.compile(r'^###\s+(.+?)\s*[—–-]\s*(.+?)(?:,\s*(.+?))?\s*\(([^)]+)\)\s*$')
     SECTION_HEADER_PATTERN = re.compile(r'^##\s+(.+)$')
@@ -148,86 +95,6 @@ class MarkdownParser:
         sections = self._parse_sections(lines[header_end:])
         
         return Resume(name=name, contact=contact, title=title, tagline=tagline, sections=sections)
-    
-    def _extract_name(self, line: str) -> str:
-        """Extract name from first line (expected format: **Name**)."""
-        match = self.BOLD_PATTERN.search(line)
-        if match:
-            return match.group(1).strip()
-        # Fallback: return the line stripped of markdown
-        return line.strip().strip('*').strip('#').strip()
-    
-    def _parse_contact_line(self, line: str) -> ContactInfo:
-        """Parse contact line with links and pipe separators."""
-        contact = ContactInfo()
-        
-        # Split by pipe, preserving the separator
-        parts = re.split(r'(\s*\|\s*)', line.strip())
-        
-        for part in parts:
-            if not part.strip():
-                continue
-            
-            if part.strip() == '|':
-                contact.parts.append(TextRun(text=' | '))
-                continue
-            
-            # Parse links and text within each part
-            runs = self._parse_inline_formatting(part)
-            contact.parts.extend(runs)
-        
-        return contact
-    
-    def _parse_inline_formatting(self, text: str) -> list[TextRun]:
-        """Parse inline formatting (bold, links) into TextRuns."""
-        runs = []
-        remaining = text
-        
-        while remaining:
-            # Find the earliest match
-            link_match = self.LINK_PATTERN.search(remaining)
-            bold_match = self.BOLD_PATTERN.search(remaining)
-            
-            earliest_match = None
-            match_type = None
-            
-            if link_match and bold_match:
-                if link_match.start() <= bold_match.start():
-                    earliest_match = link_match
-                    match_type = 'link'
-                else:
-                    earliest_match = bold_match
-                    match_type = 'bold'
-            elif link_match:
-                earliest_match = link_match
-                match_type = 'link'
-            elif bold_match:
-                earliest_match = bold_match
-                match_type = 'bold'
-            
-            if earliest_match:
-                # Add text before the match
-                if earliest_match.start() > 0:
-                    runs.append(TextRun(text=remaining[:earliest_match.start()]))
-                
-                if match_type == 'link':
-                    link_text = earliest_match.group(1)
-                    link_url = earliest_match.group(2)
-                    runs.append(TextRun(
-                        text=link_text,
-                        link=Link(text=link_text, url=link_url)
-                    ))
-                else:  # bold
-                    runs.append(TextRun(text=earliest_match.group(1), bold=True))
-                
-                remaining = remaining[earliest_match.end():]
-            else:
-                # No more matches, add remaining text
-                if remaining:
-                    runs.append(TextRun(text=remaining))
-                break
-        
-        return runs
     
     def _parse_sections(self, lines: list[str]) -> list[Section]:
         """Parse the main content into sections."""

@@ -15,7 +15,7 @@ install:
 
 # Generate all resumes
 run:
-	uv run python -m resume_generator.cli
+	uv run python -m resume_generator.cli --input "$(INPUT)"
 
 # Generate a single resume
 # Usage: make run-single FILE=Resume_Data_Science.md

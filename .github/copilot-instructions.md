@@ -21,6 +21,7 @@
 ### Code Style and Documentation
 
 - Follow PEP 8 for all Python code.
+- Follow DRY principles; avoid code duplication.
 - DO NOT HARDCODE values; use configuration the files. Before adding a new config
   parameter, see if it exists in an existing config file.
 - Use f-strings for string formatting.

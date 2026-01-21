@@ -62,7 +62,7 @@ spacing:
   after_job_header: 3
   
   # Space after bullet points (in points)
-  after_bullet: 2
+  after_bullet: 1
   
   # Line spacing multiplier (1.0 = single space)
   line_spacing: 1.0

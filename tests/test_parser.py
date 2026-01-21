@@ -3,7 +3,8 @@ Unit tests for the Markdown parser.
 """
 
 import pytest
-from resume_generator.parser import MarkdownParser, parse_resume, Resume
+from resume_generator.parsers import MarkdownParser, parse_resume
+from resume_generator.models import Resume
 
 
 class TestMarkdownParser:

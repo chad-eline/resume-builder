@@ -11,8 +11,8 @@ import argparse
 import sys
 from pathlib import Path
 
-from resume_generator.parser import parse_resume
-from resume_generator.generator import generate_resume
+from resume_generator.parsers import parse_resume, parse_cover_letter
+from resume_generator.generators import generate_resume, generate_cover_letter
 from docx import Document
 
 
@@ -54,7 +54,7 @@ def find_resume_files(directory: Path) -> list[Path]:
     """Find all resume markdown files in the directory."""
     resume_files = []
     
-    for pattern in ['Resume*.md', 'CV*.md']:
+    for pattern in ['Resume*.md', 'CV*.md', 'Cover_Letter*.md']:
         resume_files.extend(directory.glob(pattern))
     
     # Filter out any non-resume files and sort
@@ -69,26 +69,35 @@ def generate_output_filename(input_path: Path, output_dir: Path) -> Path:
     return output_dir / f"{stem}.docx"
 
 
+def is_cover_letter(filename: str) -> bool:
+    """Determine if file is a cover letter based on filename."""
+    return filename.lower().startswith('cover_letter')
+
+
 def process_resume(input_path: Path, output_dir: Path, template_path: Path = None) -> bool:
-    """Process a single resume file."""
+    """Process a single resume or cover letter file."""
     try:
         print(f"Processing: {input_path.name}")
-        
-        # Parse the markdown file
-        resume = parse_resume(input_path)
         
         # Generate output path
         output_path = generate_output_filename(input_path, output_dir)
         
-        # Generate the Word document
-        result = generate_resume(resume, output_path, template_path)
-        
-        print(f"  ✓ Generated: {result.name}")
-        
-        # Check if resume is over one page
-        estimated_pages = estimate_page_count(result)
-        if estimated_pages > 1.0:
-            print(f"  ⚠ Warning: Resume appears to be {estimated_pages:.1f} pages long (recommended: 1 page)")
+        # Determine if this is a cover letter or resume
+        if is_cover_letter(input_path.name):
+            # Parse and generate cover letter
+            cover_letter = parse_cover_letter(input_path)
+            result = generate_cover_letter(cover_letter, output_path, template_path)
+            print(f"  ✓ Generated cover letter: {result.name}")
+        else:
+            # Parse and generate resume
+            resume = parse_resume(input_path)
+            result = generate_resume(resume, output_path, template_path)
+            print(f"  ✓ Generated: {result.name}")
+            
+            # Check if resume is over one page
+            estimated_pages = estimate_page_count(result)
+            if estimated_pages > 1.0:
+                print(f"  ⚠ Warning: Resume appears to be {estimated_pages:.1f} pages long (recommended: 1 page)")
         
         return True
         
@@ -100,15 +109,16 @@ def process_resume(input_path: Path, output_dir: Path, template_path: Path = Non
 def main():
     """Main entry point for the CLI."""
     parser = argparse.ArgumentParser(
-        description='Generate ATS-compliant Word resumes from Markdown files',
+        description='Generate ATS-compliant Word resumes and cover letters from Markdown files',
         formatter_class=argparse.RawDescriptionHelpFormatter,
         epilog="""
 Examples:
-  %(prog)s                          Generate all Resume*.md and CV*.md files
-  %(prog)s --file Resume.md         Generate a single resume
-  %(prog)s --template custom.yaml   Use a custom styling template
-  %(prog)s --input ./input          Specify input directory
-  %(prog)s --output ./output        Specify output directory
+  %(prog)s                                  Generate all Resume*.md, CV*.md, and Cover_Letter*.md files
+  %(prog)s --file Resume.md                 Generate a single resume
+  %(prog)s --file Cover_Letter_Company.md   Generate a single cover letter
+  %(prog)s --template custom.yaml           Use a custom styling template
+  %(prog)s --input ./input                  Specify input directory
+  %(prog)s --output ./output                Specify output directory
         """
     )
     

@@ -1,6 +1,6 @@
-# Resume Markdown Format Guide
+# Resume and Cover Letter Format Guide
 
-This guide explains the Markdown format expected by the resume generator.
+This guide explains the Markdown format expected by the resume generator for both resumes and cover letters.
 
 ## Basic Structure
 
@@ -171,6 +171,76 @@ List jobs chronologically (most recent first):
 - Earlier work here
 ```
 
+## Cover Letter Format
+
+Cover letters use a different format designed for business correspondence.
+
+### File Naming
+
+Cover letter files must start with `Cover_Letter`:
+- `Cover_Letter_CompanyName.md`
+- `Cover_Letter_Company_Position.md`
+
+### Basic Structure
+
+```markdown
+**Your Name**
+email@example.com | City, State | [LinkedIn](https://linkedin.com/in/you) | Phone
+
+Date
+
+Recipient Name
+Company Name
+Position Title
+
+Dear Hiring Manager,
+
+Opening paragraph introducing yourself and expressing interest in the position. Mention how you found the role and why you're excited about it.
+
+Body paragraph highlighting relevant experience and achievements. Use **bold** to emphasize key skills or accomplishments that align with the job requirements.
+
+Another body paragraph demonstrating your understanding of the company and explaining what you can contribute. Connect your experience to their needs.
+
+Closing paragraph reiterating your interest and providing next steps. Thank them for their consideration.
+
+Sincerely,
+
+Your Name
+```
+
+### Cover Letter Format Rules
+
+1. **Header** (Lines 1-2): Same format as resume header
+   - Line 1: `**Your Name**` in bold
+   - Line 2: Contact information with pipes: `email | location | links`
+
+2. **Date** (Line 4): Full date or format of your choice
+
+3. **Recipient** (Lines 6-8): Optional recipient information
+   - Recipient name
+   - Company name  
+   - Recipient's position title
+
+4. **Salutation** (Line 10): `Dear [Name],` or `Dear Hiring Manager,`
+
+5. **Body Paragraphs**: Regular paragraphs with text
+   - Use `**text**` for bold emphasis on key points
+   - Use `[text](url)` for links if needed
+   - Leave blank lines between paragraphs
+
+6. **Closing** (Second-to-last line): `Sincerely,` or similar
+
+7. **Signature** (Last line): Your name
+
+### Cover Letter Tips
+
+- Keep it to one page (3-4 short paragraphs)
+- Make it specific to the role and company
+- Use bold sparingly to highlight key achievements or skills
+- Match keywords from the job description
+- Show enthusiasm and cultural fit
+- Proofread carefully
+
 ## Tips for ATS Compatibility
 
 1. **Use standard section names**: Experience, Education, Skills
@@ -181,4 +251,6 @@ List jobs chronologically (most recent first):
 
 ## Examples
 
-See `data/Resume_Sample.md` for a complete working example.
+See `data/Resume_Sample.md` for a complete resume example.
+See cover letters in your docs folder for cover letter examples.
+

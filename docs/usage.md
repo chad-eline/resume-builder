@@ -1,6 +1,6 @@
 # Usage Guide
 
-This guide covers all the ways to use the Resume Generator tool.
+This guide covers all the ways to use the Resume Generator tool for both resumes and cover letters.
 
 ## Installation
 
@@ -19,11 +19,12 @@ This installs:
 
 ## Basic Usage
 
-### Generate All Resumes
+### Generate All Resumes and Cover Letters
 
-Place your resume markdown files in the `data/` directory with names matching:
+Place your markdown files in the `data/` directory with names matching:
 - `Resume*.md` (e.g., `Resume_Data_Science.md`, `Resume_Engineering.md`)
 - `CV*.md` (e.g., `CV.md`, `CV_Academic.md`)
+- `Cover_Letter*.md` (e.g., `Cover_Letter_Reddit.md`, `Cover_Letter_Company_Position.md`)
 
 Then run:
 ```bash
@@ -32,10 +33,14 @@ make run
 
 Generated Word documents appear in the same directory as the input files (by default, `data/`).
 
-### Generate Single Resume
+### Generate Single File
 
 ```bash
+# Generate a resume
 make run-single FILE=data/Resume_Data_Science.md
+
+# Generate a cover letter
+make run-single FILE=data/Cover_Letter_Company.md
 ```
 
 ## CLI Options
@@ -50,17 +55,17 @@ uv run python -m resume_generator.cli [OPTIONS]
 
 | Option | Short | Default | Description |
 |--------|-------|---------|-------------|
-| `--file` | `-f` | None | Process a single file instead of all resumes |
+| `--file` | `-f` | None | Process a single file instead of all files |
 | `--template` | `-t` | `templates/default.yaml` | Use a custom template |
 | `--output` | `-o` | Same as input | Output directory for generated documents |
-| `--directory` | `-d` | `data` | Directory to search for resume files |
+| `--input` | `-i` | `data` | Directory to search for resume/cover letter files |
 | `--help` | `-h` | - | Show help message |
 
 ### Examples
 
-**Generate all resumes from custom directory:**
+**Generate all resumes and cover letters from custom directory:**
 ```bash
-uv run python -m resume_generator.cli --directory ~/my-resumes
+uv run python -m resume_generator.cli --input ~/my-documents
 ```
 
 **Generate single resume with custom template:**
@@ -71,7 +76,14 @@ uv run python -m resume_generator.cli \
   --output ~/Desktop
 ```
 
-**Generate all resumes to different output directory:**
+**Generate single cover letter:**
+```bash
+uv run python -m resume_generator.cli \
+  --file data/Cover_Letter_Company.md \
+  --output ~/job-applications
+```
+
+**Generate all documents to different output directory:**
 ```bash
 uv run python -m resume_generator.cli \
   --output ~/job-applications/2026
@@ -85,8 +97,8 @@ For convenience, use these Makefile commands:
 |---------|-------------|
 | `make help` | Show available commands |
 | `make install` | Install dependencies with UV |
-| `make run` | Generate all resumes from data/ folder |
-| `make run-single FILE=<path>` | Generate a single resume |
+| `make run` | Generate all resumes and cover letters from data/ folder |
+| `make run-single FILE=<path>` | Generate a single resume or cover letter |
 | `make test` | Run unit tests |
 | `make clean` | Remove generated files and cache |
 | `make lint` | Format code and docs |

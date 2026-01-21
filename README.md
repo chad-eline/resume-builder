@@ -1,14 +1,15 @@
 # Resume Generator
 
-Generate ATS-compliant Word resumes from Markdown files with customizable templates.
+Generate ATS-compliant Word resumes and cover letters from Markdown files with customizable templates.
 
 ## Features
 
-- **Markdown-based** - Write resumes in simple, readable format
+- **Markdown-based** - Write resumes and cover letters in simple, readable format
 - **ATS-Compliant** - Clean Word documents without tables or complex formatting  
 - **Customizable** - YAML templates for fonts, colors, margins, spacing
-- **Fast** - Batch process all resumes or generate single files
+- **Fast** - Batch process all documents or generate single files
 - **Clickable Links** - LinkedIn, GitHub, and other URLs work in output
+- **Multiple Document Types** - Supports both resumes and professional cover letters
 
 ## Quick Start
 
@@ -16,10 +17,11 @@ Generate ATS-compliant Word resumes from Markdown files with customizable templa
 # Install dependencies
 make install
 
-# Add your resume markdown files to data/ folder
+# Add your markdown files to data/ folder
 cp your-resume.md data/Resume.md
+cp your-cover-letter.md data/Cover_Letter_Company.md
 
-# Generate all resumes
+# Generate all documents
 make run
 
 # Output appears in data/ folder by default
@@ -48,6 +50,32 @@ jane@email.com | Boston, MA | [LinkedIn](https://linkedin.com/in/jane) | [GitHub
 - Cloud: AWS, Docker, Kubernetes
 ```
 
+## Example Cover Letter Format
+
+```markdown
+**Jane Smith**
+jane@email.com | Boston, MA | [LinkedIn](https://linkedin.com/in/jane)
+
+January 15, 2026
+
+John Doe
+Tech Corp
+Senior Hiring Manager
+
+Dear Hiring Manager,
+
+I am excited to apply for the Senior Software Engineer position at Tech Corp. With over 5 years of experience building **scalable microservices** and a proven track record of reducing deployment times, I am confident I can contribute to your team.
+
+In my current role, I have led the development of systems serving **10M+ users** and implemented CI/CD pipelines that reduced deployment times by **60%**. These experiences align closely with Tech Corp's focus on high-performance systems.
+
+I would welcome the opportunity to discuss how my background in distributed systems and cloud infrastructure can support Tech Corp's mission.
+
+Sincerely,
+
+Jane Smith
+```
+
+
 ## Commands
 
 | Command | Description |
@@ -62,12 +90,21 @@ jane@email.com | Boston, MA | [LinkedIn](https://linkedin.com/in/jane) | [GitHub
 
 ```
 resume-builder/
-├── data/              # Resume markdown files (input & output by default)
-├── docs/              # Documentation (and optional output location)
-├── templates/         # YAML styling templates
+├── data/                        # Input & output directory (default)
+├── docs/                        # Documentation
+├── templates/                   # YAML styling templates
 ├── src/              
-│   └── resume_generator/  # Python package
-└── tests/            # Unit tests
+│   └── resume_generator/        # Python package
+│       ├── models.py            # Data models (Resume, CoverLetter)
+│       ├── parsers/             # Markdown parsers
+│       │   ├── base.py          # BaseParser
+│       │   ├── markdown.py      # MarkdownParser (resumes)
+│       │   └── cover_letter.py  # CoverLetterParser
+│       └── generators/          # Word document generators
+│           ├── base.py          # Template + BaseDocumentGenerator
+│           ├── resume.py        # ResumeGenerator
+│           └── cover_letter.py  # CoverLetterGenerator
+└── tests/                       # Unit tests
 ```
 
 ## Documentation
