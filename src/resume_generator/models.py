@@ -11,6 +11,7 @@ from typing import Optional
 @dataclass
 class Link:
     """Represents a hyperlink."""
+
     text: str
     url: str
 
@@ -18,6 +19,7 @@ class Link:
 @dataclass
 class TextRun:
     """A run of text with optional formatting."""
+
     text: str
     bold: bool = False
     link: Optional[Link] = None
@@ -26,12 +28,14 @@ class TextRun:
 @dataclass
 class BulletPoint:
     """A bullet point with formatted text runs."""
+
     runs: list[TextRun] = field(default_factory=list)
 
 
 @dataclass
 class JobEntry:
     """A job or experience entry."""
+
     title: str
     company: str = ""
     location: str = ""
@@ -42,20 +46,25 @@ class JobEntry:
 @dataclass
 class Section:
     """A resume section (e.g., Experience, Education)."""
+
     name: str
     jobs: list[JobEntry] = field(default_factory=list)
-    bullets: list[BulletPoint] = field(default_factory=list)  # For sections without job headers
+    bullets: list[BulletPoint] = field(
+        default_factory=list
+    )  # For sections without job headers
 
 
 @dataclass
 class ContactInfo:
     """Parsed contact information."""
+
     parts: list[TextRun] = field(default_factory=list)
 
 
 @dataclass
 class Resume:
     """Complete parsed resume structure."""
+
     name: str
     contact: ContactInfo
     title: str = ""  # Optional title/headline under name
@@ -66,6 +75,7 @@ class Resume:
 @dataclass
 class CoverLetter:
     """Complete parsed cover letter structure."""
+
     name: str
     contact: ContactInfo
     date: str

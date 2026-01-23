@@ -85,16 +85,16 @@ from resume_generator.models import Resume
 
 class TestMarkdownParser:
     """Tests for MarkdownParser class."""
-    
+
     def setup_method(self):
         """Set up test fixtures."""
         self.parser = MarkdownParser()
-    
+
     def test_extract_name_bold(self):
         """Test extracting name from bold format."""
         name = self.parser._extract_name("**John Doe**")
         assert name == "John Doe"
-    
+
     def test_parse_content(self):
         """Test parsing complete resume content."""
         content = """**Jane Smith**
@@ -106,7 +106,7 @@ jane@email.com | 555-1234
 - Built things
 """
         resume = self.parser.parse_content(content)
-        
+
         assert resume.name == "Jane Smith"
         assert len(resume.sections) == 1
         assert resume.sections[0].name == "Experience"
@@ -124,7 +124,7 @@ from resume_generator.models import CoverLetter
 
 class TestCoverLetterParser:
     """Tests for CoverLetterParser class."""
-    
+
     def test_parse_name(self):
         """Test extracting name from cover letter."""
         content = """**John Smith**
@@ -139,10 +139,10 @@ Test paragraph.
 Sincerely,
 
 John Smith"""
-        
+
         parser = CoverLetterParser()
         cover_letter = parser.parse_content(content)
-        
+
         assert cover_letter.name == "John Smith"
         assert cover_letter.date == "January 1, 2026"
 ```

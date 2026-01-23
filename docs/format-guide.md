@@ -13,12 +13,14 @@ email@example.com | City, State | [LinkedIn](https://linkedin.com/in/you) | [Git
 ## Experience
 
 **Job Title** — Company Name, Location (Start Date - End Date)
+
 - Achievement or responsibility with **bold emphasis** where needed
 - Another bullet point describing your work
 
 ## Education
 
 **Degree** — University Name, Location (Graduation Year)
+
 - Relevant coursework or honors
 
 ## Skills
@@ -39,6 +41,7 @@ email@example.com | City, State | [LinkedIn](https://linkedin.com/in/you) | [Git
 ### Optional Title/Tagline
 
 After the contact line, you can optionally include:
+
 - A job title or professional headline
 - A skills tagline or summary statement
 
@@ -52,23 +55,26 @@ After the contact line, you can optionally include:
 **Format**: `**Job Title** — Company Name, Location (Start Date - End Date)`
 
 Examples:
+
 ```markdown
 **Senior Software Engineer** — Tech Corp, San Francisco (2020-Present)
 **Data Scientist** — Analytics Inc, Remote (Jan 2018 - Dec 2020)
 ```
 
 Alternative format with `###`:
+
 ```markdown
 ### Senior Software Engineer — Tech Corp, San Francisco (2020-Present)
 ```
 
 ### Bullet Points
 
-- Start with `- ` (dash and space)
+- Start with `-` (dash and space)
 - Use `**text**` for bold emphasis on key achievements or technologies
 - Each bullet should be a complete statement
 
 Example:
+
 ```markdown
 - Led development of **microservices architecture** serving 10M+ users
 - Reduced deployment time by **60%** through CI/CD automation
@@ -79,8 +85,10 @@ Example:
 **Format**: `**Degree** — University Name, Location (Year)`
 
 Example:
+
 ```markdown
 **Bachelor of Science in Computer Science** — MIT, Cambridge (2018)
+
 - GPA: 3.8/4.0
 - Relevant coursework: Algorithms, Distributed Systems
 ```
@@ -90,6 +98,7 @@ Example:
 The Skills section supports multiple formats:
 
 **Categorized lists**:
+
 ```markdown
 ## Skills
 
@@ -99,6 +108,7 @@ The Skills section supports multiple formats:
 ```
 
 **Plain bullet points**:
+
 ```markdown
 ## Skills
 
@@ -112,7 +122,9 @@ The Skills section supports multiple formats:
 The parser recognizes two types of sections:
 
 ### Experience-Type Sections
+
 These sections expect job headers and bullets:
+
 - Experience
 - Professional Experience
 - Work Experience
@@ -121,7 +133,9 @@ These sections expect job headers and bullets:
 - Career History
 
 ### Content-Type Sections
+
 These sections render bullets as plain text (no bullet points):
+
 - Summary
 - Professional Summary
 - Profile
@@ -137,6 +151,7 @@ These sections render bullets as plain text (no bullet points):
 ### Hyperlinks
 
 Links are clickable in the generated Word document:
+
 ```markdown
 [LinkedIn](https://linkedin.com/in/yourprofile)
 [Portfolio](https://yoursite.com)
@@ -146,6 +161,7 @@ Links are clickable in the generated Word document:
 ### Bold Emphasis
 
 Use bold to highlight:
+
 - Key technologies and tools
 - Metrics and achievements
 - Important responsibilities
@@ -158,16 +174,20 @@ Use bold to highlight:
 ### Multiple Jobs
 
 List jobs chronologically (most recent first):
+
 ```markdown
 ## Experience
 
 **Senior Engineer** — Company A, NYC (2021-Present)
+
 - Recent work here
 
 **Engineer** — Company B, Boston (2018-2021)
+
 - Previous work here
 
 **Junior Engineer** — Company C, SF (2016-2018)
+
 - Earlier work here
 ```
 
@@ -178,6 +198,7 @@ Cover letters use a different format designed for business correspondence.
 ### File Naming
 
 Cover letter files must start with `Cover_Letter`:
+
 - `Cover_Letter_CompanyName.md`
 - `Cover_Letter_Company_Position.md`
 
@@ -218,7 +239,7 @@ Your Name
 
 3. **Recipient** (Lines 6-8): Optional recipient information
    - Recipient name
-   - Company name  
+   - Company name
    - Recipient's position title
 
 4. **Salutation** (Line 10): `Dear [Name],` or `Dear Hiring Manager,`
@@ -253,4 +274,3 @@ Your Name
 
 See `data/Resume_Sample.md` for a complete resume example.
 See cover letters in your docs folder for cover letter examples.
-

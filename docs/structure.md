@@ -49,6 +49,7 @@ resume-builder/
 ### Core Modules
 
 #### `parser.py` - Markdown Parser
+
 - **Purpose**: Parse Markdown resume files into structured Python objects
 - **Key Classes**:
   - `MarkdownParser`: Main parser class
@@ -64,6 +65,7 @@ resume-builder/
   - `parse_resume(filepath)`: Parse a markdown file into a Resume object
 
 #### `generator.py` - Word Document Generator
+
 - **Purpose**: Generate ATS-compliant Word documents from parsed resume data
 - **Key Classes**:
   - `Template`: YAML template loader and configuration manager
@@ -80,6 +82,7 @@ resume-builder/
   - Bold emphasis support
 
 #### `cli.py` - Command-Line Interface
+
 - **Purpose**: Provide command-line access to the resume generator
 - **Key Functions**:
   - `main()`: CLI entry point
@@ -145,28 +148,34 @@ separator_color: hex
 ## Dependencies
 
 ### Core Dependencies (Production)
+
 - `python-docx` (>= 1.1.0) - Word document generation
 - `pyyaml` (>= 6.0) - YAML template parsing
 - `lxml` - XML processing (python-docx dependency)
 - `typing-extensions` - Type hints backport
 
 ### Development Dependencies
+
 - `pytest` (>= 8.0) - Testing framework
 - `black` (>= 24.0) - Code formatting (optional)
 - `ruff` (>= 0.1) - Linting (optional)
 
 ### Documentation Dependencies
+
 - `mkdocs` (>= 1.5) - Documentation site generator
 - `mkdocs-material` (>= 9.0) - Material theme for MkDocs
 
 ### External Tools (not in pyproject.toml)
+
 - `prettier` - Markdown formatting (npm package)
 - `markdownlint-cli2` - Markdown linting (npm package)
 
 ## Build System
 
 ### UV Package Manager
+
 The project uses [UV](https://docs.astral.sh/uv/) for:
+
 - Dependency management
 - Virtual environment creation
 - Package installation
@@ -174,23 +183,25 @@ The project uses [UV](https://docs.astral.sh/uv/) for:
 
 ### Makefile Targets
 
-| Target | Purpose |
-|--------|---------|
-| `help` | Display available commands |
-| `install` | Install dependencies with dev tools |
-| `run` | Generate all resumes from data/ |
-| `run-single` | Generate one resume file |
-| `test` | Run pytest tests |
-| `clean` | Remove generated files and cache |
-| `lint` | Format code with black and docs with prettier |
-| `doc-lint` | Check markdown formatting |
-| `doc-serve` | Serve docs with mkdocs |
-| `venv-*` | Virtual environment management |
+| Target       | Purpose                                       |
+| ------------ | --------------------------------------------- |
+| `help`       | Display available commands                    |
+| `install`    | Install dependencies with dev tools           |
+| `run`        | Generate all resumes from data/               |
+| `run-single` | Generate one resume file                      |
+| `test`       | Run pytest tests                              |
+| `clean`      | Remove generated files and cache              |
+| `lint`       | Format code with black and docs with prettier |
+| `doc-lint`   | Check markdown formatting                     |
+| `doc-serve`  | Serve docs with mkdocs                        |
+| `venv-*`     | Virtual environment management                |
 
 ## Configuration Files
 
 ### `pyproject.toml`
+
 Python project configuration including:
+
 - Package metadata
 - Dependencies
 - Build system (hatchling)
@@ -198,14 +209,18 @@ Python project configuration including:
 - Optional dependency groups
 
 ### `.gitignore`
+
 Excludes:
+
 - Python cache files (`__pycache__`, `*.pyc`)
 - Virtual environments (`.venv`)
 - Build artifacts (`dist/`, `build/`, `*.egg-info`)
 - Test artifacts (`.pytest_cache`, `.coverage`)
 
 ### `.github/copilot-instructions.md`
+
 Guidelines for AI coding assistants including:
+
 - Code style requirements
 - Configuration management
 - Testing expectations
@@ -214,21 +229,25 @@ Guidelines for AI coding assistants including:
 ## Design Principles
 
 ### Separation of Concerns
+
 - **Parsing**: Independent of document generation
 - **Generation**: Independent of input format
 - **Configuration**: Separate from code logic
 
 ### Extensibility
+
 - Easy to add new markdown features (parser.py)
 - Easy to customize output (templates)
 - Easy to add new output formats (new generator classes)
 
 ### Testability
+
 - Pure functions where possible
 - Minimal external dependencies
 - Comprehensive unit tests
 
 ### User Experience
+
 - Simple markdown format
 - Clear error messages
 - Sensible defaults
@@ -237,33 +256,39 @@ Guidelines for AI coding assistants including:
 ## File Naming Conventions
 
 ### Input Files (data/)
+
 - `Resume*.md` - Resume files (detected by CLI)
 - `CV*.md` - Curriculum Vitae files (detected by CLI)
 - Descriptive names: `Resume_Software_Engineer.md`, `CV_Academic.md`
 
 ### Output Files (docs/)
+
 - Same basename as input: `Resume_Software_Engineer.md` → `Resume_Software_Engineer.docx`
 - Generated in docs/ folder by default
 - Can be customized with `--output` flag
 
 ### Template Files (templates/)
+
 - `*.yaml` format
 - Descriptive names: `default.yaml`, `modern.yaml`, `conservative.yaml`
 
 ## Testing Strategy
 
 ### Unit Tests
+
 - Parser tests: Verify markdown parsing correctness
 - Comprehensive test cases for edge cases
 - Located in `tests/` directory
 
 ### Manual Testing
+
 - Generate sample resumes
 - Verify Word document output
 - Check ATS compatibility
 - Test on multiple platforms
 
 ### Continuous Testing
+
 - Run tests before commits
 - Test after dependency updates
 - Test with different Python versions
@@ -281,6 +306,7 @@ Guidelines for AI coding assistants including:
 ## Future Enhancements
 
 Potential improvements documented in `docs/design.md`:
+
 - PDF output support
 - HTML output format
 - Additional template options
@@ -292,6 +318,7 @@ Potential improvements documented in `docs/design.md`:
 ## Maintenance
 
 ### Updating Dependencies
+
 ```bash
 make venv-upgrade  # Update all dependencies
 make install       # Reinstall
@@ -299,6 +326,7 @@ make test         # Verify
 ```
 
 ### Adding New Features
+
 1. Update relevant module (parser, generator, cli)
 2. Add tests in `tests/`
 3. Update documentation in `docs/`
@@ -307,6 +335,7 @@ make test         # Verify
 6. Commit changes
 
 ### Troubleshooting
+
 - Check `docs/usage.md` for common issues
 - Verify file paths and permissions
 - Ensure dependencies are installed

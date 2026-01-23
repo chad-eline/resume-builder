@@ -5,7 +5,7 @@ Generate ATS-compliant Word resumes and cover letters from Markdown files with c
 ## Features
 
 - **Markdown-based** - Write resumes and cover letters in simple, readable format
-- **ATS-Compliant** - Clean Word documents without tables or complex formatting  
+- **ATS-Compliant** - Clean Word documents without tables or complex formatting
 - **Customizable** - YAML templates for fonts, colors, margins, spacing
 - **Fast** - Batch process all documents or generate single files
 - **Clickable Links** - LinkedIn, GitHub, and other URLs work in output
@@ -36,12 +36,14 @@ jane@email.com | Boston, MA | [LinkedIn](https://linkedin.com/in/jane) | [GitHub
 ## Experience
 
 **Senior Software Engineer** — Tech Corp, San Francisco (2020-Present)
+
 - Led development of **microservices** serving 10M+ users
 - Reduced deployment time by **60%** through CI/CD automation
 
 ## Education
 
 **BS Computer Science** — MIT, Cambridge (2018)
+
 - GPA: 3.8/4.0
 
 ## Skills
@@ -75,16 +77,15 @@ Sincerely,
 Jane Smith
 ```
 
-
 ## Commands
 
-| Command | Description |
-|---------|-------------|
-| `make install` | Install dependencies |
-| `make run` | Generate all resumes from `data/` folder |
-| `make run-single FILE=path/to/resume.md` | Generate one resume |
-| `make test` | Run tests |
-| `make clean` | Remove generated files |
+| Command                                  | Description                              |
+| ---------------------------------------- | ---------------------------------------- |
+| `make install`                           | Install dependencies                     |
+| `make run`                               | Generate all resumes from `data/` folder |
+| `make run-single FILE=path/to/resume.md` | Generate one resume                      |
+| `make test`                              | Run tests                                |
+| `make clean`                             | Remove generated files                   |
 
 ## Project Structure
 
@@ -93,7 +94,7 @@ resume-builder/
 ├── data/                        # Input & output directory (default)
 ├── docs/                        # Documentation
 ├── templates/                   # YAML styling templates
-├── src/              
+├── src/
 │   └── resume_generator/        # Python package
 │       ├── models.py            # Data models (Resume, CoverLetter)
 │       ├── parsers/             # Markdown parsers

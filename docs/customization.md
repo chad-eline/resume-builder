@@ -22,6 +22,7 @@ make run-single FILE=data/Resume.md TEMPLATE=templates/my-custom.yaml
 ```
 
 Or use the CLI directly:
+
 ```bash
 uv run python -m resume_generator.cli --template templates/my-custom.yaml
 ```
@@ -35,10 +36,10 @@ The template YAML file has the following sections:
 ```yaml
 document:
   margins:
-    top: 0.4      # inches
-    bottom: 0.4   # inches
-    left: 0.7     # inches
-    right: 0.7    # inches
+    top: 0.4 # inches
+    bottom: 0.4 # inches
+    left: 0.7 # inches
+    right: 0.7 # inches
 ```
 
 ### Font Configuration
@@ -50,31 +51,31 @@ fonts:
   # Name at top of resume
   name:
     name: "Calibri"
-    size: 18        # points
+    size: 18 # points
     bold: true
     color: "000000" # hex color (black)
-  
+
   # Contact information line
   contact:
     name: "Calibri"
     size: 10
     bold: false
     color: "000000"
-  
+
   # Section headers (## Experience, ## Education)
   section_header:
     name: "Calibri"
     size: 11
     bold: true
     color: "000000"
-  
+
   # Job title headers
   job_header:
     name: "Calibri"
     size: 10.5
     bold: true
     color: "000000"
-  
+
   # Body text and bullet points
   body:
     name: "Calibri"
@@ -89,13 +90,13 @@ Control vertical spacing throughout the document:
 
 ```yaml
 spacing:
-  after_name: 0          # points after name
-  after_contact: 8       # points after contact line
-  before_section: 10     # points before section headers
-  after_section: 4       # points after section headers
-  after_job_header: 3    # points after job titles
-  after_bullet: 2        # points after bullet points
-  line_spacing: 1.0      # line spacing multiplier
+  after_name: 0 # points after name
+  after_contact: 8 # points after contact line
+  before_section: 10 # points before section headers
+  after_section: 4 # points after section headers
+  after_job_header: 3 # points after job titles
+  after_bullet: 2 # points after bullet points
+  line_spacing: 1.0 # line spacing multiplier
 ```
 
 ### Horizontal Lines
@@ -105,8 +106,8 @@ Customize the lines under section headers:
 ```yaml
 horizontal_line:
   enabled: true
-  color: "000000"  # hex color
-  width: 0.75      # points
+  color: "000000" # hex color
+  width: 0.75 # points
 ```
 
 ### Hyperlink Styling
@@ -115,7 +116,7 @@ Configure how links appear:
 
 ```yaml
 links:
-  color: "0563C1"      # standard blue
+  color: "0563C1" # standard blue
   underline: true
 ```
 
@@ -131,7 +132,7 @@ job_header_format: "pipes"
 # job_header_format: "dash"
 
 # Separator color for pipe format
-separator_color: "646464"  # gray
+separator_color: "646464" # gray
 ```
 
 ## Common Customizations
@@ -144,14 +145,14 @@ fonts:
     name: "Arial"
     size: 20
     bold: true
-    color: "2C3E50"  # dark blue-gray
-  
+    color: "2C3E50" # dark blue-gray
+
   section_header:
     name: "Arial"
     size: 12
     bold: true
-    color: "2980B9"  # blue
-  
+    color: "2980B9" # blue
+
   body:
     name: "Arial"
     size: 10
@@ -159,7 +160,7 @@ fonts:
 
 horizontal_line:
   enabled: true
-  color: "2980B9"  # blue to match headers
+  color: "2980B9" # blue to match headers
   width: 1.0
 ```
 
@@ -172,13 +173,13 @@ fonts:
     size: 16
     bold: true
     color: "000000"
-  
+
   section_header:
     name: "Times New Roman"
     size: 11
     bold: true
     color: "000000"
-  
+
   body:
     name: "Times New Roman"
     size: 11
@@ -232,7 +233,9 @@ Common colors in hex format:
 ## Font Recommendations
 
 ### ATS-Friendly Fonts
+
 These fonts are widely supported and parse well in ATS systems:
+
 - Calibri (modern default)
 - Arial (clean and professional)
 - Times New Roman (traditional)
@@ -240,6 +243,7 @@ These fonts are widely supported and parse well in ATS systems:
 - Helvetica (clean sans-serif)
 
 ### Avoid
+
 - Decorative fonts
 - Script fonts
 - Very thin or very bold fonts
@@ -250,6 +254,7 @@ These fonts are widely supported and parse well in ATS systems:
 After creating a custom template:
 
 1. Generate a test resume:
+
    ```bash
    make run-single FILE=data/Resume_Sample.md
    ```

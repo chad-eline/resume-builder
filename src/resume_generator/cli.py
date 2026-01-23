@@ -19,30 +19,30 @@ from docx import Document
 def estimate_page_count(docx_path: Path) -> float:
     """
     Estimate the number of pages in a Word document.
-    
+
     This is a rough approximation based on content analysis.
     Actual page count depends on formatting, margins, and renderer.
     """
     try:
         doc = Document(docx_path)
-        
+
         # Count non-empty paragraphs
         content_paragraphs = sum(1 for p in doc.paragraphs if p.text.strip())
-        
+
         # Count total characters (rough metric)
         total_chars = sum(len(p.text) for p in doc.paragraphs)
-        
+
         # Rough estimates (adjust based on typical resume formatting):
         # - ~40-50 lines per page with typical spacing
         # - ~80-100 chars per line
         # - So roughly 3200-5000 chars per page
-        
+
         # Use conservative estimate: 3500 chars per page
         estimated_pages = total_chars / 3500
-        
+
         # Also check paragraph count (typical resume has ~25-35 paragraphs per page)
         paragraph_based_estimate = content_paragraphs / 30
-        
+
         # Return the higher of the two estimates (more conservative warning)
         return max(estimated_pages, paragraph_based_estimate)
     except Exception:
@@ -53,10 +53,10 @@ def estimate_page_count(docx_path: Path) -> float:
 def find_resume_files(directory: Path) -> list[Path]:
     """Find all resume markdown files in the directory."""
     resume_files = []
-    
-    for pattern in ['Resume*.md', 'CV*.md', 'Cover_Letter*.md']:
+
+    for pattern in ["Resume*.md", "CV*.md", "Cover_Letter*.md"]:
         resume_files.extend(directory.glob(pattern))
-    
+
     # Filter out any non-resume files and sort
     resume_files = sorted(set(resume_files))
     return resume_files
@@ -71,17 +71,19 @@ def generate_output_filename(input_path: Path, output_dir: Path) -> Path:
 
 def is_cover_letter(filename: str) -> bool:
     """Determine if file is a cover letter based on filename."""
-    return filename.lower().startswith('cover_letter')
+    return filename.lower().startswith("cover_letter")
 
 
-def process_resume(input_path: Path, output_dir: Path, template_path: Path = None) -> bool:
+def process_resume(
+    input_path: Path, output_dir: Path, template_path: Path = None
+) -> bool:
     """Process a single resume or cover letter file."""
     try:
         print(f"Processing: {input_path.name}")
-        
+
         # Generate output path
         output_path = generate_output_filename(input_path, output_dir)
-        
+
         # Determine if this is a cover letter or resume
         if is_cover_letter(input_path.name):
             # Parse and generate cover letter
@@ -93,14 +95,16 @@ def process_resume(input_path: Path, output_dir: Path, template_path: Path = Non
             resume = parse_resume(input_path)
             result = generate_resume(resume, output_path, template_path)
             print(f"  ✓ Generated: {result.name}")
-            
+
             # Check if resume is over one page
             estimated_pages = estimate_page_count(result)
             if estimated_pages > 1.0:
-                print(f"  ⚠ Warning: Resume appears to be {estimated_pages:.1f} pages long (recommended: 1 page)")
-        
+                print(
+                    f"  ⚠ Warning: Resume appears to be {estimated_pages:.1f} pages long (recommended: 1 page)"
+                )
+
         return True
-        
+
     except Exception as e:
         print(f"  ✗ Error: {e}", file=sys.stderr)
         return False
@@ -109,7 +113,7 @@ def process_resume(input_path: Path, output_dir: Path, template_path: Path = Non
 def main():
     """Main entry point for the CLI."""
     parser = argparse.ArgumentParser(
-        description='Generate ATS-compliant Word resumes and cover letters from Markdown files',
+        description="Generate ATS-compliant Word resumes and cover letters from Markdown files",
         formatter_class=argparse.RawDescriptionHelpFormatter,
         epilog="""
 Examples:
@@ -119,41 +123,45 @@ Examples:
   %(prog)s --template custom.yaml           Use a custom styling template
   %(prog)s --input ./input                  Specify input directory
   %(prog)s --output ./output                Specify output directory
-        """
+        """,
     )
-    
+
     parser.add_argument(
-        '--file', '-f',
+        "--file",
+        "-f",
         type=str,
-        help='Process a single markdown file instead of all resume files'
+        help="Process a single markdown file instead of all resume files",
     )
-    
+
     parser.add_argument(
-        '--template', '-t',
+        "--template",
+        "-t",
         type=str,
-        default='templates/default.yaml',
-        help='Path to YAML template file (default: templates/default.yaml)'
+        default="templates/default.yaml",
+        help="Path to YAML template file (default: templates/default.yaml)",
     )
-    
+
     parser.add_argument(
-        '--output', '-o',
+        "--output",
+        "-o",
         type=str,
         default=None,
-        help='Output directory for generated documents (default: same as input directory, or data/)'
+        help="Output directory for generated documents (default: same as input directory, or data/)",
     )
-    
+
     parser.add_argument(
-        '--input', '-i',
+        "--input",
+        "-i",
         type=str,
-        default='data',
-        help='Input directory to search for resume files (default: data)'
+        default="data",
+        help="Input directory to search for resume files (default: data)",
     )
-    
+
     args = parser.parse_args()
-    
+
     # Resolve paths
     base_dir = Path(args.input).resolve()
-    
+
     # Output directory logic (in priority order):
     # 1. Use CLI argument if provided
     # 2. Use same as input directory if processing specific file or finding files
@@ -167,12 +175,12 @@ Examples:
     else:
         # No CLI argument - use input directory (base_dir)
         output_dir = base_dir
-    
+
     template_path = Path(args.template)
-    
+
     # Ensure output directory exists
     output_dir.mkdir(parents=True, exist_ok=True)
-    
+
     # Determine which files to process
     if args.file:
         # If file path is absolute or contains directory separators, use it directly
@@ -185,7 +193,7 @@ Examples:
             else:
                 # Try relative to base_dir
                 file_path = base_dir / args.file
-        
+
         if not file_path.exists():
             print(f"Error: File not found: {file_path}", file=sys.stderr)
             sys.exit(1)
@@ -196,7 +204,7 @@ Examples:
             print(f"No resume files found in: {base_dir}", file=sys.stderr)
             print("Looking for files matching: Resume*.md, CV*.md")
             sys.exit(1)
-    
+
     print(f"Resume Generator")
     print(f"================")
     print(f"Source directory: {base_dir}")
@@ -205,19 +213,21 @@ Examples:
         print(f"Template: {template_path}")
     print(f"Files to process: {len(resume_files)}")
     print()
-    
+
     # Process each file
     success_count = 0
     for resume_file in resume_files:
         if process_resume(resume_file, output_dir, template_path):
             success_count += 1
-    
+
     print()
-    print(f"Completed: {success_count}/{len(resume_files)} files generated successfully")
-    
+    print(
+        f"Completed: {success_count}/{len(resume_files)} files generated successfully"
+    )
+
     if success_count < len(resume_files):
         sys.exit(1)
 
 
-if __name__ == '__main__':
+if __name__ == "__main__":
     main()

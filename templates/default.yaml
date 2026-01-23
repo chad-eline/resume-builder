@@ -50,16 +50,16 @@ spacing:
   after_name: 0
   
   # Space after contact line (in points)
-  after_contact: 8
+  after_contact: 7
   
   # Space before section headers (in points)
-  before_section: 10
+  before_section: 8
   
   # Space after section headers (in points)
-  after_section: 4
+  after_section: 3
   
   # Space after job headers (in points)
-  after_job_header: 3
+  after_job_header: 2
   
   # Space after bullet points (in points)
   after_bullet: 1
@@ -84,3 +84,23 @@ job_header_format: "pipes"
 
 # Separator color for pipe-style job headers (gray)
 separator_color: "646464"
+
+# Cover letter specific settings
+cover_letter:
+  # Page margins (override document margins for cover letters)
+  margins:
+    top: 0.75
+    bottom: 0.75
+    left: 0.75
+    right: 0.75
+  
+  # Spacing (in points)
+  spacing:
+    after_name: 2
+    after_contact: 8
+    after_date: 8
+    after_recipient: 8
+    after_salutation: 6
+    after_paragraph: 6
+    before_closing: 8
+    line_spacing: 1

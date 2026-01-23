@@ -13,6 +13,7 @@ make install
 ```
 
 This installs:
+
 - `python-docx` - Word document generation
 - `pyyaml` - Template configuration
 - `pytest` - Testing framework (dev)
@@ -22,11 +23,13 @@ This installs:
 ### Generate All Resumes and Cover Letters
 
 Place your markdown files in the `data/` directory with names matching:
+
 - `Resume*.md` (e.g., `Resume_Data_Science.md`, `Resume_Engineering.md`)
 - `CV*.md` (e.g., `CV.md`, `CV_Academic.md`)
 - `Cover_Letter*.md` (e.g., `Cover_Letter_Reddit.md`, `Cover_Letter_Company_Position.md`)
 
 Then run:
+
 ```bash
 make run
 ```
@@ -53,22 +56,24 @@ uv run python -m resume_generator.cli [OPTIONS]
 
 ### Available Options
 
-| Option | Short | Default | Description |
-|--------|-------|---------|-------------|
-| `--file` | `-f` | None | Process a single file instead of all files |
-| `--template` | `-t` | `templates/default.yaml` | Use a custom template |
-| `--output` | `-o` | Same as input | Output directory for generated documents |
-| `--input` | `-i` | `data` | Directory to search for resume/cover letter files |
-| `--help` | `-h` | - | Show help message |
+| Option       | Short | Default                  | Description                                       |
+| ------------ | ----- | ------------------------ | ------------------------------------------------- |
+| `--file`     | `-f`  | None                     | Process a single file instead of all files        |
+| `--template` | `-t`  | `templates/default.yaml` | Use a custom template                             |
+| `--output`   | `-o`  | Same as input            | Output directory for generated documents          |
+| `--input`    | `-i`  | `data`                   | Directory to search for resume/cover letter files |
+| `--help`     | `-h`  | -                        | Show help message                                 |
 
 ### Examples
 
 **Generate all resumes and cover letters from custom directory:**
+
 ```bash
 uv run python -m resume_generator.cli --input ~/my-documents
 ```
 
 **Generate single resume with custom template:**
+
 ```bash
 uv run python -m resume_generator.cli \
   --file data/Resume.md \
@@ -77,6 +82,7 @@ uv run python -m resume_generator.cli \
 ```
 
 **Generate single cover letter:**
+
 ```bash
 uv run python -m resume_generator.cli \
   --file data/Cover_Letter_Company.md \
@@ -84,6 +90,7 @@ uv run python -m resume_generator.cli \
 ```
 
 **Generate all documents to different output directory:**
+
 ```bash
 uv run python -m resume_generator.cli \
   --output ~/job-applications/2026
@@ -93,17 +100,17 @@ uv run python -m resume_generator.cli \
 
 For convenience, use these Makefile commands:
 
-| Command | Description |
-|---------|-------------|
-| `make help` | Show available commands |
-| `make install` | Install dependencies with UV |
-| `make run` | Generate all resumes and cover letters from data/ folder |
-| `make run-single FILE=<path>` | Generate a single resume or cover letter |
-| `make test` | Run unit tests |
-| `make clean` | Remove generated files and cache |
-| `make lint` | Format code and docs |
-| `make doc-lint` | Check markdown formatting |
-| `make doc-serve` | Serve documentation with mkdocs |
+| Command                       | Description                                              |
+| ----------------------------- | -------------------------------------------------------- |
+| `make help`                   | Show available commands                                  |
+| `make install`                | Install dependencies with UV                             |
+| `make run`                    | Generate all resumes and cover letters from data/ folder |
+| `make run-single FILE=<path>` | Generate a single resume or cover letter                 |
+| `make test`                   | Run unit tests                                           |
+| `make clean`                  | Remove generated files and cache                         |
+| `make lint`                   | Format code and docs                                     |
+| `make doc-lint`               | Check markdown formatting                                |
+| `make doc-serve`              | Serve documentation with mkdocs                          |
 
 ## Workflow Examples
 
@@ -111,16 +118,20 @@ For convenience, use these Makefile commands:
 
 1. Create a base resume in `data/Resume.md` with all your experience
 2. Create role-specific variants:
+
    ```
    data/Resume_Software_Engineer.md
    data/Resume_Data_Scientist.md
    data/Resume_DevOps.md
    ```
+
 3. Customize each for the target role (emphasize relevant experience)
 4. Generate all variants:
+
    ```bash
    make run
    ```
+
 5. Find generated documents in `docs/` folder
 
 ### Maintaining Multiple Formats
@@ -193,6 +204,7 @@ templates/
 ### No Files Found
 
 If you see "No resume files found":
+
 ```bash
 # Check if files are in the correct location
 ls data/Resume*.md data/CV*.md
@@ -207,6 +219,7 @@ make run DIRECTORY=~/path/to/resumes
 ### Import Errors
 
 If you see `ModuleNotFoundError`:
+
 ```bash
 # Reinstall the package
 make install
@@ -218,6 +231,7 @@ uv sync --extra dev
 ### Template Not Found
 
 If template is missing:
+
 ```bash
 # Verify template exists
 ls templates/
@@ -230,6 +244,7 @@ uv run python -m resume_generator.cli \
 ### Permission Errors
 
 If you can't write to output directory:
+
 ```bash
 # Use different output directory
 uv run python -m resume_generator.cli --output ~/Documents
