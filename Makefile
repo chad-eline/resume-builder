@@ -1,13 +1,32 @@
-SHELL = /bin/bash
+.PHONY: install run run-single test clean help
 
-help: Makefile
-	@echo
-	@echo "Choose a command to run:"
-	@echo
-	@sed -n 's/^##//p' $< | column -t -s ':' |  sed -e 's/^/ /'
-	@echo
+# Default target
+help:
+	@echo "Resume Generator - Available Commands:"
+	@echo "  make install      Install dependencies with UV"
+	@echo "  make run          Generate all resumes from markdown files"
+	@echo "  make run-single   Generate a single resume (use FILE=path/to/resume.md)"
+	@echo "  make test         Run unit tests"
+	@echo "  make clean        Remove generated files and cache"
 
-## clean: Remove all build, test, coverage and Python artifacts
+# Install dependencies using UV
+install:
+	uv sync --extra dev
+
+# Generate all resumes
+run:
+	uv run python -m resume_generator.cli
+
+# Generate a single resume
+# Usage: make run-single FILE=Resume_Data_Science.md
+run-single:
+	uv run python -m resume_generator.cli --file "$(FILE)"
+
+# Run tests
+test:
+	.venv/bin/pytest tests/ -v
+
+# Clean generated files
 clean:
 	find . -name '*.pyc' -exec rm -f {} +
 	find . -name '*.pyo' -exec rm -f {} +
@@ -18,11 +37,13 @@ clean:
 	rm -rf .coverage htmlcov/ .pytest_cache/
 
 ## doc-lint: Run markdownlint on all markdown files in the docs directory
+## Note: prettier and markdownlint-cli2 must be installed separately via npm
 doc-lint:
 	prettier --write "**/*.md"
 	markdownlint-cli2
 
 ## doc-lint-fix: Run markdownlint and attempt to fix any errors
+## Note: prettier and markdownlint-cli2 must be installed separately via npm
 doc-lint-fix:
 	prettier --write "**/*.md"
 	markdownlint-cli2 *.md "docs/*.md" --fix
@@ -37,29 +58,6 @@ black:
 
 ## lint: Format all Python files with black (uses pyproject.toml config)
 lint: doc-lint-fix black
-	
-## py-check-unused-imports: Check for unused imports in the project
-py-check-unused-imports:
-	uv run -m pylint src/python_template --disable=all --enable=unused-import 2>&1 | head -40
-
-## build: Build the package
-build: clean
-	uv build
-
-## run: Run the application
-run: 
-	uv run python -m python_template.main
-
-## test: Run the test cases using pytest
-test:
-	uv run pytest tests
-
-## test-coverage: Run tests with coverage report
-test-coverage:
-	uv run pytest tests --cov=src/python_template --cov-report=term-missing --cov-report=html
-
-## test-and-lint: Lint and test the codebase
-test-and-lint: lint test-coverage
 
 ## uv: Install and manage uv package manager
 uv: uv

@@ -6,6 +6,9 @@ __pycache__/
 # C extensions
 *.so
 
+# Generated Word documents
+*.docx
+
 # Distribution / packaging
 .Python
 build/
