@@ -13,6 +13,10 @@ from pathlib import Path
 
 from resume_generator.parsers import parse_resume, parse_cover_letter
 from resume_generator.generators import generate_resume, generate_cover_letter
+from resume_generator.ats_validator import (
+    validate_ats_compatibility,
+    format_validation_report,
+)
 from docx import Document
 
 
@@ -75,7 +79,11 @@ def is_cover_letter(filename: str) -> bool:
 
 
 def process_resume(
-    input_path: Path, output_dir: Path, template_path: Path = None
+    input_path: Path,
+    output_dir: Path,
+    template_path: Path = None,
+    validate_ats: bool = True,
+    verbose_ats: bool = False,
 ) -> bool:
     """Process a single resume or cover letter file."""
     try:
@@ -90,6 +98,11 @@ def process_resume(
             cover_letter = parse_cover_letter(input_path)
             result = generate_cover_letter(cover_letter, output_path, template_path)
             print(f"  ✓ Generated cover letter: {result.name}")
+
+            # ATS validation for cover letters
+            if validate_ats:
+                ats_result = validate_ats_compatibility(result)
+                print(format_validation_report(ats_result, verbose=verbose_ats))
         else:
             # Parse and generate resume
             resume = parse_resume(input_path)
@@ -102,6 +115,11 @@ def process_resume(
                 print(
                     f"  ⚠ Warning: Resume appears to be {estimated_pages:.1f} pages long (recommended: 1 page)"
                 )
+
+            # ATS validation for resumes
+            if validate_ats:
+                ats_result = validate_ats_compatibility(result)
+                print(format_validation_report(ats_result, verbose=verbose_ats))
 
         return True
 
@@ -155,6 +173,19 @@ Examples:
         type=str,
         default="data",
         help="Input directory to search for resume files (default: data)",
+    )
+
+    parser.add_argument(
+        "--no-ats-check",
+        action="store_true",
+        help="Disable ATS compatibility validation",
+    )
+
+    parser.add_argument(
+        "--ats-verbose",
+        "-v",
+        action="store_true",
+        help="Show detailed ATS validation messages including recommendations",
     )
 
     args = parser.parse_args()
@@ -211,13 +242,20 @@ Examples:
     print(f"Output directory: {output_dir}")
     if template_path:
         print(f"Template: {template_path}")
+    print(f"ATS validation: {'disabled' if args.no_ats_check else 'enabled'}")
     print(f"Files to process: {len(resume_files)}")
     print()
 
     # Process each file
     success_count = 0
     for resume_file in resume_files:
-        if process_resume(resume_file, output_dir, template_path):
+        if process_resume(
+            resume_file,
+            output_dir,
+            template_path,
+            validate_ats=not args.no_ats_check,
+            verbose_ats=args.ats_verbose,
+        ):
             success_count += 1
 
     print()
