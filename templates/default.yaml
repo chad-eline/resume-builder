@@ -6,7 +6,7 @@ document:
   margins:
     top: 0.4
     bottom: 0.4
-    left: 0.7
+    left: 0.6
     right: 0.7
 
 fonts:
@@ -50,7 +50,7 @@ spacing:
   after_name: 0
   
   # Space after contact line (in points)
-  after_contact: 7
+  after_contact: 6
   
   # Space before section headers (in points)
   before_section: 8
@@ -65,7 +65,7 @@ spacing:
   after_bullet: 1
   
   # Line spacing multiplier (1.0 = single space)
-  line_spacing: 1.0
+  line_spacing: 0.9
 
 # Horizontal line settings
 horizontal_line:
